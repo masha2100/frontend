@@ -199,8 +199,7 @@ h2 {
 #search::placeholder {
   color: #bba788;
 }
-
-/* === Назва товару + "Новинка!" в одному рядку === */
+/* Назва товару + "Новинка!" в одному рядку */
 .product-title {
   display: flex;
   justify-content: space-between;
@@ -208,7 +207,7 @@ h2 {
   gap: 10px;
 }
 
-/* Текст назви товару (щоб не зламати інші h3) */
+/* Текст назви (щоб не ламати інші h3) */
 .product-name {
   font-style: italic;
   font-weight: 700;
@@ -216,13 +215,13 @@ h2 {
   color: hsl(35, 70%, 80%);
 }
 
-/* Бейдж "Новинка!" */
+/* Сам текст "Новинка!" */
 .new-badge {
   font-weight: 700;
-  color: #ff4141;        /* червоний */
-  font-size: 1.3em;      /* той самий кегль, що й назва */
+  color: #ff3b3b;         /* червоний */
+  font-size: 1.3em;       /* такий же розмір, як у назви */
   display: inline-block;
-  transform: scaleX(1.2); /* ширина гліфу 1.2 відносно базового */
+  transform: scaleX(1.2); /* ширина гліфу в 1.2 рази більше */
   transform-origin: left;
   white-space: nowrap;
 }

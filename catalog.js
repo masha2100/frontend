@@ -1,25 +1,33 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function () {
 
-  // === 1. Самодрукування "Новинка!" для нових товарів ===
-  const newBadges = document.querySelectorAll('.product.new .new-badge');
+  // ==========================
+  // 1) Самодрукування "Новинка!"
+  // ==========================
+
+  const badge = document.querySelector('.product.new .new-badge');
   const text = 'Новинка!';
 
-  newBadges.forEach(span => {
-    span.textContent = '';  // починаємо з пустого
+  console.log('badge знайдено:', badge);
+
+  if (badge) {
+    badge.textContent = '';
     let i = 0;
 
-    const intervalId = setInterval(() => {
-      span.textContent += text[i];
+    function typeNext() {
+      badge.textContent += text[i];
       i++;
 
-      if (i === text.length) {
-        clearInterval(intervalId);
+      if (i < text.length) {
+        setTimeout(typeNext, 300); // швидкість друку
       }
-    }, 150); // 150 мс між символами — швидкість друку
-  });
+    }
 
+    setTimeout(typeNext, 700); // затримка старту
+  }
 
-  // === 2. Пошук товарів за назвою (по всіх .product) ===
+  // ==========================
+  // 2) Пошук товарів
+  // ==========================
   const searchInput = document.getElementById('search');
   const products = document.querySelectorAll('.product');
 
@@ -28,19 +36,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const query = searchInput.value.trim().toLowerCase();
 
       products.forEach(product => {
-        // шукаємо заголовок товару
-        const titleEl = product.querySelector('.product-name') 
-                     || product.querySelector('h3');
+        const titleEl =
+          product.querySelector('.product-name') ||
+          product.querySelector('h3');
 
         if (!titleEl) return;
 
-        const titleText = titleEl.textContent.toLowerCase();
+        const title = titleEl.textContent.toLowerCase();
 
-        if (titleText.includes(query)) {
-          product.style.display = '';    // показуємо
-        } else {
-          product.style.display = 'none'; // ховаємо
-        }
+        product.style.display = title.includes(query) ? '' : 'none';
       });
     });
   }
