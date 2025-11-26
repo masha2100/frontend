@@ -231,3 +231,94 @@ h2 + p {
   color: rgb(240, 210, 180);
   margin-top: 5px;
  } 
+
+#header-block {
+  position: relative;
+  overflow: hidden;
+}
+
+#header-block {
+  position: relative;
+  overflow: hidden; /* щоб картинки не вилітали за межі шапки */
+}
+
+/* Падаючі зображення товарів */
+.falling-item {
+  position: absolute;
+  top: -100px;
+  /* width прибираємо, будемо керувати висотою через JS */
+  /* width: 60px;  <- це краще видалити */
+  pointer-events: none;
+  opacity: 0.9;
+  animation: fall 5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(200%);
+    opacity: 0.2;
+  }
+}
+
+/* Базові стилі навігації */
+nav {
+  background-color: #2a180b;
+  color: #f5e9d6;
+}
+
+/* Загальні стилі списку */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+}
+
+/* Лінки */
+nav a {
+  text-decoration: none;
+  color: #f5e9d6;
+  font-weight: bold;
+  display: block;
+  padding: 8px 12px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+  background-color: #d8b47a;
+  color: #3b2411;
+}
+
+/* === Горизонтальне меню зверху (для ширини > 768px) === */
+nav.nav-horizontal {
+  position: static;           /* звичайно зверху */
+}
+
+nav.nav-horizontal ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* === Вертикальне меню праворуч (для ширини <= 768px) === */
+nav.nav-vertical {
+  position: fixed;
+  top: 100px;                 /* трохи нижче заголовка */
+  right: 0;
+  width: 55vw;                /* ширина панелі справа */
+  max-width: 220px;
+  background-color: #2a180b;
+  border-left: 2px solid #c8a97c;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.45);
+  z-index: 50;
+}
+
+nav.nav-vertical ul {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: stretch;
+}
+
+nav.nav-vertical a {
+  text-align: right;
+}

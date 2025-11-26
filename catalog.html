@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Каталог — Меблевий Дім</title>
   <link rel="stylesheet" href="catalog.css">
+   <script src="catalog.js" defer></script>
 </head>
 <body>
 
@@ -23,7 +24,10 @@
   </nav>
 
   <h2>Каталог меблів</h2>
-
+<div class="search-box">
+  <label for="search">Пошук за назвою товару:</label>
+  <input type="text" id="search" placeholder="Наприклад, Крісло, Диван, Стіл...">
+</div>
   <div class="catalog-list">
     <div class="product">
       <img src="1.jpg" alt="Крісло Cosy Arm" width="220">
@@ -142,18 +146,24 @@
       </ul>
     </div>
   </div>
-  <div class="product">
-     <img src="10.jpg" alt="Подушка" width="220">
-     <h3>Подушка «Relax Cotton»</h3>
-     <p><b>Країна:</b> Україна</p> 
-     <ul>
-         <li>Матеріал: 100% бавовна</li> 
-         <li>Наповнювач: холлофайбер</li>
-         <li>Розмір: 50×70 см</li> 
-         <li>Гіпоалергенна</li>
-          <li>Прати при 40°C</li> 
-        </ul>
-     </div>
+  <div class="product new">
+  <img src="10.jpg" alt="Подушка" width="220">
+
+  <h3 class="product-title">
+    <span class="product-name">Подушка «Relax Cotton»</span>
+    <span class="new-badge"></span> <!-- тут буде самодрукування "Новинка!" -->
+  </h3>
+
+  <p><b>Країна:</b> Україна</p> 
+  <ul>
+    <li>Матеріал: 100% бавовна</li> 
+    <li>Наповнювач: холлофайбер</li>
+    <li>Розмір: 50×70 см</li> 
+    <li>Гіпоалергенна</li>
+    <li>Прати при 40°C</li> 
+  </ul>
+</div>
+
 
   <footer>
     <p>&copy; 2025 Меблевий Дім</p>

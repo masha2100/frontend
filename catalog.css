@@ -173,3 +173,56 @@ h2 {
   font-size: 2em;
   text-shadow: 0 0 10px rgba(235, 244, 192, 0.2);
 }  
+.search-box {
+  max-width: 400px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.search-box label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95em;
+  color: #f8f4ec;
+}
+
+#search {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid #654929;
+  background-color: #2f241a;
+  color: #f8f4ec;
+  outline: none;
+}
+
+#search::placeholder {
+  color: #bba788;
+}
+
+/* === Назва товару + "Новинка!" в одному рядку === */
+.product-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+/* Текст назви товару (щоб не зламати інші h3) */
+.product-name {
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.3em;
+  color: hsl(35, 70%, 80%);
+}
+
+/* Бейдж "Новинка!" */
+.new-badge {
+  font-weight: 700;
+  color: #ff4141;        /* червоний */
+  font-size: 1.3em;      /* той самий кегль, що й назва */
+  display: inline-block;
+  transform: scaleX(1.2); /* ширина гліфу 1.2 відносно базового */
+  transform-origin: left;
+  white-space: nowrap;
+}

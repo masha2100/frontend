@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Зворотній зв’язок — Меблевий Дім</title>
   <link rel="stylesheet" href="contact.css">
+  <script src="contact.js" defer></script>
+
 </head>
 <body>
 
@@ -59,7 +61,15 @@
     </select><br><br>
 
     <label for="details">Детально:</label><br>
-    <textarea id="details" name="details" rows="5" cols="50" maxlength="500" placeholder="Опишіть деталі..."></textarea><br><br>
+
+<div class="details-wrapper">
+  <textarea id="details" name="details" rows="5" cols="50" maxlength="500"
+  placeholder="Опишіть деталі..."></textarea>
+
+  <span id="tooltip" class="tooltip">Ваша думка для нас важлива! Конкретизуйте мету звернення, будь ласка.</span>
+</div>
+
+<br><br>
 
     <input type="checkbox" id="consent" name="consent" required>
     <label for="consent">Я погоджуюсь на обробку персональних даних</label><br><br>
